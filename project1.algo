@@ -1,0 +1,39 @@
+ALGORITHM check-algo-2
+VAR
+    set1, set2: ARRAY_OF INTEGER[5];
+    i, j: INTEGER;
+    sum: INTEGER := 0;
+    found: BOOLEAN := FALSE; // Initialize a flag to track if an element is found in both sets
+BEGIN
+    FOR i FROM 0 TO set1.length-1 DO
+        found := FALSE; // Reset the found flag for each element in set1
+        FOR j FROM 0 TO set2.length-1 DO
+            IF (set1[i] == set2[j]) THEN
+                found := TRUE; // Mark that the element is found in both sets
+                BREAK; // Exit the inner loop
+            END_IF
+        END_FOR
+
+        IF found == FALSE THEN
+            sum := sum + set1[i]; // Add to sum only if the element is not found in both sets
+        END_IF
+        
+    END_FOR
+
+    FOR i FROM 0 TO set2.length-1 DO
+        found := FALSE; // Reset the found flag for each element in set1
+        FOR j FROM 0 TO set1.length-1 DO
+            IF (set2[i] == set1[j]) THEN
+                found := TRUE; // Mark that the element is found in both sets
+                BREAK; // Exit the inner loop
+            END_IF
+        END_FOR
+
+        IF found == FALSE THEN
+            sum := sum + set2[i]; // Add to sum only if the element is not found in both sets
+        END_IF
+        
+    END_FOR
+
+    Write(sum); // Output the sum of distinct elements
+END
